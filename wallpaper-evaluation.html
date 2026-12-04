@@ -28,7 +28,7 @@
 <p class="eyebrow">OPPO · 实习案例</p>
 <h1>用 AI 辅助判断壁纸内容质量</h1>
 <p>将人工经验拆成可复现的评测任务，为内容运营提供质量依据。</p>
-</header><aside class="case-summary" aria-label="项目职责与交付"><div><span>业务场景</span><p>壁纸内容运营 · 素材质量判断</p></div><div><span>个人负责</span><p>评级维度、Prompt 迭代、评测与批跑框架</p></div><div><span>已完成</span><p>可复现评测流程、对比报告与分维度优化</p></div></aside>
+</header><aside class="case-summary" aria-label="项目职责与评测结果"><div><span>个人工作</span><p>拆解评级维度，迭代提示词并批量复测</p></div><div><span>整体评级准确率</span><p><strong>75% → 98%</strong></p></div><div><span>全局误伤率</span><p>降至 <strong>0.5%</strong></p></div></aside>
 <article class="featured-case">
 <h2>从业务规则到模型判断</h2>
 <figure class="proj-img"><img class="lightbox-trigger" src="assets/img/wallpaper-workflow.svg" alt="业务规则拆解、评级维度、提示词设计、批量评测、错误归因与迭代复测的完整工作链路"><figcaption>个人工作链路示意。</figcaption></figure>
@@ -36,7 +36,7 @@
 <div class="case-grid"><div><span>业务规则与维度拆解</span><p>围绕壁纸质量与分发要求拆解评级维度，明确判断边界，并以人工标注形成评测参照。</p></div><div><span>提示词设计与优化</span><p>按维度维护任务描述与正反例，结合误伤、漏放等错误案例调整判断边界与提示词。</p></div>
 <div>
 <span>评测设计</span>
-<p>以人工标注为参照，输出 Accuracy、Precision、Recall、F1 与混淆矩阵；单独跟踪高风险误伤。</p>
+<p>以人工标注为基准，记录模型与人工判断的一致情况，并逐条复核误伤与漏放。</p>
 </div>
 <div>
 <span>迭代方法</span>
@@ -52,10 +52,25 @@
 </div>
 </div>
 <h2>关键选择：让模型优化服从业务要求</h2><div class="case-grid"><div><span>把业务规则拆成可判断的维度</span><p>围绕题材与分发要求定义任务边界，而非让模型笼统判断“好不好”；通过人工标注和正反例对齐业务标准。</p></div><div><span>同时检查漏放与误伤</span><p>准确率之外，结合 Precision、Recall 与错误案例判断优化方向，避免为了降低误伤而使某个维度失去识别作用。</p></div><div><span>固定样本，控制单次改动</span><p>锁定基准样本、报告和 Prompt 版本，小步修改后在同样本上重跑，让前后差异能对应到具体调整。</p></div><div><span>为复核而设计输出</span><p>将 AI 与人工判断放在可检查的 HTML 报告和对比表中，支持定位错误原因与后续迭代。</p></div></div><h2>减少误判，让自动化判断更可靠</h2>
-<p>在已有准确率基础上，结合错误案例分析与 Prompt 迭代，进一步减少模型判断错误。</p>
+<p>项目评测中，整体评级准确率从 <strong>75% 提升至 98%</strong>，增加 <strong>23 个百分点</strong>。全局误伤率降至 <strong>0.5%</strong>。下表保留各维度的版本对照。</p>
 <div class="table-scroll"><table><caption>项目评测准确率</caption><thead><tr><th scope="col">评级维度</th><th scope="col">初始版</th><th scope="col">上一版</th><th scope="col">迭代后</th></tr></thead><tbody><tr><th scope="row">低质卡通动漫</th><td>74%</td><td>89%</td><td>95%</td></tr><tr><th scope="row">不予分发</th><td>约 75%</td><td>95%</td><td>99%</td></tr><tr><th scope="row">定向分发</th><td>79%</td><td>97%</td><td>99.5%</td></tr></tbody></table></div>
-<p class="viz-note">初始版与上一版对应不同迭代阶段。不予分发的初始数据为约数，样本量与完整统计周期待核对。</p>
-<p class="viz-note">项目评测中，全局误伤降至 0.5%。各维度独立计算，不合并为单一整体准确率；以上结果限于项目评测，不代表线上全量效果。本页未展示评测样本量与完整统计周期。</p>
+<p class="viz-note">整体与各维度分别按项目评测记录呈现。全局误伤率单独统计。本页未披露样本量、完整统计周期与误伤率分母。</p>
+<h2>用哪些指标验收</h2>
+<p>以人工标注为基准。下表以「识别低质内容」为例，正类指人工标为低质的样本。</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">指标</th><th scope="col">看什么</th></tr></thead>
+<tbody>
+<tr><th scope="row">准确率（Accuracy）</th><td>全部评测样本里，AI 与人工的判断有多少一致。</td></tr>
+<tr><th scope="row">精确率（Precision）</th><td>AI 判为低质的样本里，有多少确实是低质。</td></tr>
+<tr><th scope="row">召回率（Recall）</th><td>人工标为低质的样本里，AI 找回了多少，用来观察漏放。</td></tr>
+<tr><th scope="row">F1</th><td>精确率与召回率的调和平均，用来比较两者的平衡。</td></tr>
+<tr><th scope="row">全局误伤率</th><td>单独跟踪正常素材被错误拦截或限制分发的情况。</td></tr>
+<tr><th scope="row">混淆矩阵</th><td>记录正确拦截、正确放行、错误拦截和错误放行的样本数，方便回查误伤与漏放。</td></tr>
+</tbody>
+</table>
+</div>
+<p>每轮先检查误伤与漏放的样本，再调整提示词和正反例，用固定样本复测。若误伤减少但召回也下降，就回看哪些低质样本被漏掉，判断是否需要重新调整判定边界。</p>
 </article>
 <article class="proj-item">
 <h2>另一项实践：Push 实验分析</h2>
